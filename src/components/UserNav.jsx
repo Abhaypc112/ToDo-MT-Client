@@ -1,7 +1,17 @@
-import { Box } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 import React from 'react'
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import LogOutModal from './modal/LogOutModal';
 
 const UserNav = () => {
+   const navigate = useNavigate()
+  const name = localStorage.getItem('name');
+  const handelLogOut = () => {
+    localStorage.clear()
+    navigate('/login')
+    toast.success("LogOut successful!");
+  }
   return (
       <Box sx={{
         width : "100%",
@@ -9,6 +19,7 @@ const UserNav = () => {
         height : "70px",
         display:"flex",
         alignItems:"center",
+        justifyContent:"space-between"
       }}>
         <Box
             component="img"
@@ -21,8 +32,11 @@ const UserNav = () => {
             }}
         >
         </Box>
+        {
+          name && <Box sx={{marginRight:"20px"}}> <LogOutModal data={{handelLogOut}}/></Box>
+        }
       </Box>
   )
 }
 
-export default UserNav
+export default UserNav  

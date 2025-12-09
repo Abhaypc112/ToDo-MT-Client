@@ -1,7 +1,11 @@
-import axios from 'axios';
-const AUTH = "http://localhost:3000/api/v1/auth";
+import axiosInstance from './axiosInstance';
 
-export const googleAuth = async() => {
-    const response =  await axios.get(`${AUTH}/google`);
-    return response.data;
+export const registerUser = async(userData) => {
+    const response =  await axiosInstance.post(`auth/register`, userData);
+    return response.data.data;
+};
+
+export const loginUser = async(userData) => {
+    const response =  await axiosInstance.post(`auth/login`, userData);
+    return response.data.data;
 };
